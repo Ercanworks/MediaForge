@@ -6,21 +6,18 @@ custom path from Settings → `bin\` folder next to the app → PATH.
 
 ![MediaForge — Convert tab](screenshot.png)
 
-## Portable distribution
+## Download
 
-The `dist\` folder is a self-contained portable package:
+Get `MediaForge-portable.zip` from [Releases](../../releases/latest), extract it anywhere and
+run `MediaForge.exe`; no installation needed. The zip already contains ffmpeg, ffprobe and yt-dlp:
 
 ```
-dist\
-  MediaForge.exe
-  bin\
-    ffmpeg.exe      (static build)
-    ffprobe.exe     (static build)
-    yt-dlp.exe      (standalone GitHub release — NOT the pip launcher)
+MediaForge.exe
+bin\
+  ffmpeg.exe      (static build)
+  ffprobe.exe     (static build)
+  yt-dlp.exe      (standalone GitHub release — NOT the pip launcher)
 ```
-
-Copy or zip the folder as it is; no installation needed. `package.bat`
-compresses it into `MediaForge-portable.zip`.
 
 Updating the tools: the **⇩ Update** button in the top right corner of the window checks
 the yt-dlp and ffmpeg versions and downloads newer ones into the `bin\` folder
@@ -34,6 +31,8 @@ python MediaForge.py
 ```
 
 `build.bat` produces `dist\MediaForge.exe` with PyInstaller (it doesn't touch the `bin\` folder).
+To make the portable zip, put the three tools in `dist\bin\` (layout above), then run
+`package.bat`; it writes `MediaForge-portable.zip`.
 
 ## Tabs
 
